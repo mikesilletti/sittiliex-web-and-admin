@@ -11,17 +11,20 @@ Last updated: Dec 17, 2026 (cloud-ready docs pass). This repo is PUBLIC: no pers
 
 ## Current status
 - `master` is production. sillettix.com is served by the last good production build from Oct 7 (commit e19277c).
-- The Dec 15 production deploy of PR #1 (commit da8e2bf) FAILED on Vercel. The preview of the exact same code (commit f3b35b5, same tree) built fine, so the cause is on the Vercel side (production settings or a one-off), not the code. The live site is unaffected because the app code did not change, but the next merge into `master` may fail the same way.
+- **Vercel builds fail since Dec 15.** The production deploy of PR #1 (commit da8e2bf, Dec 15) and the preview of the Dec 17 docs PR both FAILED. The Dec 14 preview of the same app code (commit f3b35b5, same tree as da8e2bf) built fine, so the code did not cause it.
+- Checked in a cloud session on Dec 17: the code compiles and passes TypeScript. The build then prerenders pages and reads Supabase while it builds, so it fails when the Supabase settings are missing on Vercel or the database can't be reached (for example a paused Supabase project). The Vercel build log says which.
+- The live site keeps serving the last good build (Oct 7), which has the same app code, so visitors see no change. But nothing new can ship until a build passes.
 - No tests yet. Checks are `npm run lint` and `npm run build`.
 
 ## Next tasks (in order)
-1. Find out why the Dec 15 production deploy failed (Vercel, project `sillettix`, Deployments, the failed Production deploy for da8e2bf, Build Logs). Owner or a session with Vercel access.
-2. After the fix, merge the next PR and check that sillettix.com shows the new build.
-3. Add a small test script (`npm test`) so "no verdict without proof" has tests to run.
+1. Find out why Vercel builds fail (Vercel, project `sillettix`, Deployments, the newest failed one, Build Logs). Then check the Supabase project is active and the Supabase env values are set for Production and Preview. Owner or a session with Vercel access.
+2. Once a preview builds, merge and check that sillettix.com shows the new build.
+3. Consider making the build not depend on the database (fall back to the defaults when Supabase can't be reached at build time), so a database hiccup can't block a release.
+4. Add a small test script (`npm test`) so "no verdict without proof" has tests to run.
 
 ## Waiting on the owner
 - Your yes to merge the Dec 17 docs PR into `master` (any merge deploys production).
-- The Vercel build log for the failed Dec 15 deploy (task 1); a cloud session can't open the Vercel dashboard.
+- The Vercel build log for the failed builds (task 1); a cloud session can't open the Vercel or Supabase dashboards.
 
 ## Risks
 - Public repo: anything committed is readable by anyone, including old commits. The removed settings file stays in history (it holds no secrets).
