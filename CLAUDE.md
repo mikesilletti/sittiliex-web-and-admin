@@ -9,7 +9,7 @@ This repo is PUBLIC. Anyone can read every file, branch, PR and issue. Never com
 ## Read first
 - This file, then `AGENTS.md` (imported on line 1; empty for now, shared agent notes can go there).
 - `README.md`, section "Deploying": how production deploys.
-- `HANDOFF.md` at the repo root on `master`: done, current status, next tasks in order, risks, and "Waiting on the owner". It does not exist yet (Dec 14, 2026): create it in your first PR.
+- `HANDOFF.md` at the repo root on `master`: done, current status, next tasks in order, risks, and "Waiting on the owner". Added Dec 17, 2026.
 - `package.json` (scripts), `next.config.ts`, `src/proxy.ts` (admin guard), `src/lib/` (data, admin actions, GoHighLevel).
 - There is no `docs/` folder, no `.github/workflows` and no subfolder CLAUDE.md or AGENTS.md.
 
@@ -53,7 +53,7 @@ This repo is PUBLIC. Anyone can read every file, branch, PR and issue. Never com
 - Data: one Supabase project for everything, and it is production (no staging database). Tables used: `sections`, `section_versions`, `site_settings`, `settings_versions`, `contact_submissions`; Storage bucket `site-media`. The schema is not in this repo (no migrations folder).
 - Server writes go through `src/lib/supabase/admin.ts` (service role, `server-only`). Never import it into a Client Component.
 - GoHighLevel (`src/lib/ghl.ts`, API v2 Private Integration): the contact form creates or updates a GHL contact with custom fields and tags, and seller inquiries open a deal in the acquisition pipeline. The Reps page (`src/lib/reps`, `src/components/admin/reps`) reads GHL users, calendars and calendar events, so the integration needs those read scopes.
-- Env var names (values live in Vercel and in a local `.env.local`; both are the owner's): `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, `GHL_API_TOKEN`, `GHL_LOCATION_ID`. `.env*` is git-ignored; keep it that way.
+- Env var names (values live in Vercel and in a local `.env.local`; both are the owner's): `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, `GHL_API_TOKEN`, `GHL_LOCATION_ID`. `.env*` and `.claude/settings.local.json` (local Claude permissions, holds PC paths) are git-ignored; keep it that way.
 - Scripts: `npm run dev` (port 3000, also in `.claude/launch.json`), `lint`, `build`, `brand:build` (crop, optimize and favicon the SVG brand files), `hash-password`, `seed:cms` (one-time seed that writes to the live database; never run it).
 
 ## Project rules

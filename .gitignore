@@ -42,3 +42,6 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# local Claude Code settings (machine paths; never commit)
+.claude/settings.local.json
